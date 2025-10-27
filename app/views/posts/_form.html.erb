@@ -1,0 +1,30 @@
+<%= form_with(model: post) do |form| %>
+  <% if post.errors.any? %>
+    <div class="flash error">
+      <p><%= pluralize(post.errors.count, "error") %> blocked this post:</p>
+      <ul>
+        <% post.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-row">
+    <%= form.label :title %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div class="form-row">
+    <%= form.label :body %>
+    <%= form.text_area :body %>
+  </div>
+
+  <div class="form-row">
+    <%= form.check_box :published %>
+    <%= form.label :published, "Published" %>
+  </div>
+
+  <%= form.submit "Save", class: "btn btn-primary" %>
+  <%= link_to "Back", posts_path, class: "btn" %>
+<% end %>
